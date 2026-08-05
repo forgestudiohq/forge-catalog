@@ -1,0 +1,110 @@
+{
+  "kind": "forge-module-catalog",
+  "modules": [
+    {
+      "id": "mod_ale",
+      "folder": "mod-ale",
+      "name": "ALE Lua engine",
+      "category": "Scripting",
+      "description": "Runs Lua scripts on the server: NPC gossip, events, commands, whole game systems, reloadable without a restart. This is what the Eluna scripts card installs into, and what most community scripts are written for.",
+      "enableKeys": ["ALE.Enabled"],
+      "recommendedEnabled": true,
+      "source": "github.com/azerothcore/mod-ale",
+      "rev": "1cb86c9600260c3731c96dc3c98d25b4fc3f2153"
+    },
+    {
+      "id": "transmog",
+      "folder": "mod-transmog",
+      "name": "Transmogrification",
+      "category": "Cosmetics",
+      "description": "Lets players change how their gear looks while keeping its stats: at a transmogrifier NPC they pick an equipped piece and an item to make it look like.",
+      "setup": "Its SQL adds the Warpweaver (creature 190010) but spawns none — put one where players should find it with .npc add 190010.",
+      "enableKeys": ["Transmogrification.Enable"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-transmog",
+      "rev": "0d85cbc53d63ce2df8527169ce6ae47f5f6f6ba8"
+    },
+    {
+      "id": "AutoBalance",
+      "folder": "mod-autobalance",
+      "name": "AutoBalance",
+      "category": "Solo play",
+      "description": "Scales dungeon and raid creatures to the number of players actually inside, so a five-man or a raid can be run with fewer people than it was designed for. Scaling is configurable per instance size and difficulty.",
+      "setup": "Its conf carries a deprecated, deliberately blank AutoBalance.enable — the switch that matters is AutoBalance.Enable.Global, which is the one Forge Studio flips.",
+      "enableKeys": ["AutoBalance.Enable.Global"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-autobalance",
+      "rev": "73d4ad3c379fbfc35c63b5b9b44fba1f7d9e213d"
+    },
+    {
+      "id": "Solocraft",
+      "folder": "mod-solocraft",
+      "name": "Solocraft",
+      "category": "Solo play",
+      "description": "Buffs players inside instances by a factor based on how many the instance was built for, so dungeons and raids can be soloed. A different answer to the same problem as AutoBalance — it scales the players, not the creatures.",
+      "setup": "Overlaps with AutoBalance; running both at once stacks two different scaling systems. Pick one.",
+      "enableKeys": ["Solocraft.Enable"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-solocraft",
+      "rev": "c3fb0b92b4372a9541f92cb4595e1ab08223e977"
+    },
+    {
+      "id": "SoloLfg",
+      "folder": "mod-solo-lfg",
+      "name": "Solo dungeon finder",
+      "category": "Solo play",
+      "description": "Lets the Dungeon Finder queue a player into an instance alone, instead of holding the queue until a full group exists. Pairs with a scaling module if you want the instance to be survivable.",
+      "setup": "Reduces dungeon kill XP to SoloLFG.FixedXPRate (0.2 by default) to keep solo running from outpacing group play; set SoloLFG.FixedXP to 0 to leave XP alone.",
+      "enableKeys": ["SoloLFG.Enable"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-solo-lfg",
+      "rev": "3821fe1d108ade8d2b7ad6611e41154e05864c65"
+    },
+    {
+      "id": "mod_ahbot",
+      "folder": "mod-ah-bot",
+      "name": "Auction House Bot",
+      "category": "Economy",
+      "description": "Keeps the auction house stocked and bidding on a server with few or no players, so professions, materials and gold have somewhere to go.",
+      "setup": "Needs a real account to own its auctions: set AuctionHouseBot.Account (account id) and AuctionHouseBot.GUID (a character on it) in mod_ahbot.conf before switching it on, or it has nobody to post as. Seller and buyer are two separate switches — Forge Studio flips both together.",
+      "enableKeys": ["AuctionHouseBot.EnableSeller", "AuctionHouseBot.EnableBuyer"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-ah-bot",
+      "rev": "a680cc1c98290713e9b3d3289544af78e5186dc1"
+    },
+    {
+      "id": "mod_aoe_loot",
+      "folder": "mod-aoe-loot",
+      "name": "AoE loot",
+      "category": "Quality of life",
+      "description": "Loots every corpse in range at once instead of one body at a time.",
+      "enableKeys": ["AOELoot.Enable"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-aoe-loot",
+      "rev": "b5c663572d936985c19dc8b499ecea60e1da570d"
+    },
+    {
+      "id": "mod_learnspells",
+      "folder": "mod-learn-spells",
+      "name": "Learn spells on level up",
+      "category": "Quality of life",
+      "description": "Teaches class spells and ranks automatically as a character levels, so nobody has to walk back to a trainer. Can also catch a character up on first login, and stop at a level you choose.",
+      "enableKeys": ["LearnSpells.Enable"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-learn-spells",
+      "rev": "016b92d520f343d074ffd5d46016a94f4a3a6ebd"
+    },
+    {
+      "id": "npc_buffer",
+      "folder": "mod-npc-buffer",
+      "name": "Buff NPC",
+      "category": "NPC services",
+      "description": "An NPC that hands out buffs, food and drink on request — handy on a test realm where you want to be at full strength without a group.",
+      "setup": "Its SQL adds Buffmaster Hasselhoof (creature 601016) but spawns none — put one where you want it with .npc add 601016.",
+      "enableKeys": ["Buff.Enable"],
+      "recommendedEnabled": false,
+      "source": "github.com/azerothcore/mod-npc-buffer",
+      "rev": "532a6ba80c31b673338fcdb747cb2226bec4887e"
+    }
+  ]
+}
