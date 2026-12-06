@@ -8,7 +8,7 @@ each one is switched on. Forge Studio reads that state straight from
 and a real on/off key next to it.
 
 `catalog.json` (`forge-module-catalog`) describes every module shipped by
-[forge-server-ci](https://github.com/zaganzg/forge-server-ci), pinned to the
+[forge-server-ci](https://github.com/forgestudiohq/forge-server-ci), pinned to the
 same revision it was built from. Per module:
 
 - `id` — the conf stem, e.g. `transmog` for `configs\modules\transmog.conf`.
